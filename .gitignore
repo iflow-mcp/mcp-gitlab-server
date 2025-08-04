@@ -58,3 +58,8 @@ temp/
 
 # Local docs
 implementation/
+
+# Crush
+.crush/
+
+.serena

@@ -753,14 +753,41 @@ server.setRequestHandler(CallToolRequestSchema, async (request: CallToolRequest)
 });
 
 // Start the server
-async function runServer() {
-  try {
-    await setupTransport(server, { port: PORT, useSSE: USE_SSE });
-    console.error(`GitLab MCP Server running with ${USE_SSE ? 'SSE' : 'stdio'} transport`);
-  } catch (error) {
-    console.error("Error starting server:", error);
-    process.exit(1);
-  }
+function runServer() {
+  server.setRequestHandler(async (request) => {
+    const { path, body } = request;
+
+    if (path === "/issues/list") {
+      const { handleListIssues } = await import("./features/issues");
+      return handleListIssues(body);
+    }
+
+    if (path === "/merge-requests/list") {
+      const { handleListMergeRequests } = await import("./features/merge-requests");
+      return handleListMergeRequests(body);
+    }
+
+    if (path === "/projects/list") {
+      const { handleListProjects } = await import("./features/projects");
+      return handleListProjects(body);
+    }
+
+    if (path === "/members/list") {
+      const { handleListProjectMembers } = await import("./features/members");
+      return handleListProjectMembers(body);
+    }
+
+    if (path === "/events/get") {
+      const { handleGetProjectEvents } = await import("./features/events");
+      return handleGetProjectEvents(body);
+    }
+
+    return { error: "Unknown path" };
+  });
+
+  server.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
 }
 
 runServer();

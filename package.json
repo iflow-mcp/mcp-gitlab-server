@@ -1,5 +1,5 @@
 {
-  "name": "@yoda.digital/gitlab-mcp-server",
+  "name": "@iflow-mcp/mcp-gitlab-server",
   "version": "0.2.10",
   "description": "GitLab MCP Server - A Model Context Protocol server for GitLab integration",
   "main": "dist/index.js",
@@ -12,7 +12,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "bin": {
-    "gitlab-mcp-server": "./dist/index.js"
+    "gitlab-mcp-server": "./dist/src/index.js"
   },
   "keywords": [
     "gitlab",
